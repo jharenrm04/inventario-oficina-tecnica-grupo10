@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Inteligente de Oficina Técnica - Grupo 10 | UTP</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; background: #f4f6f9; color: #333; line-height: 1.6; }
+        header { background: linear-gradient(135deg, #b71c1c, #7f0000); color: white; padding: 2.5rem 1rem; text-align: center; }
+        header h1 { margin: 0 0 0.5rem 0; font-size: 2rem; }
+        header p { margin: 0; opacity: 0.9; font-size: 1.1rem; }
+        .container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; padding: 1.8rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); margin-bottom: 1.8rem; }
+        h2 { color: #b71c1c; border-bottom: 2px solid #f0f0f0; padding-bottom: 0.5rem; margin-top: 0; }
+        .badge { display: inline-block; background: #e3f2fd; color: #0d47a1; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; margin: 0.3rem 0.5rem 0.3rem 0; border: 1px solid #bbdefb; }
+        .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .metric-box { background: #fafafa; border-left: 4px solid #b71c1c; padding: 1rem; border-radius: 6px; text-align: center; }
+        .metric-box strong { display: block; font-size: 1.6rem; color: #b71c1c; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .img-box { border: 1px solid #e0e0e0; padding: 1rem; text-align: center; border-radius: 8px; background: #fafafa; }
+        .img-box img { max-width: 100%; height: auto; border-radius: 6px; margin-bottom: 0.8rem; }
+        .alert-demo { background: #fff8e1; border-left: 5px solid #ffb300; padding: 1.2rem; border-radius: 6px; font-family: 'Consolas', monospace; font-size: 0.95rem; }
+        footer { text-align: center; padding: 1.5rem; color: #666; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Inventario Inteligente de Oficina Técnica</h1>
+    <p>Detección en Tiempo Real con YOLO11 e IA Generativa aplicada a Ingeniería Civil — UTP</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>Integrantes — Grupo 10</h2>
+        <ul>
+            <li><strong>Mijahuanca Garcia, Luigui Ruben</strong></li>
+            <li><strong>Garcia Ancajima, Jazmin Noemy</strong></li>
+            <li><strong>Ruiz Morales, Jesús Jharen</strong></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2>Problemática Abordada</h2>
+        <p>En las oficinas técnicas de proyectos de Ingeniería Civil, la falta de control automatizado sobre el equipamiento esencial del puesto de trabajo (cálculo estructural, modelado CAD y verificación métrica) ocasiona pérdidas de herramientas y retrasos operativos en gabinete y campo. Esta solución automatiza el inventario visual en tiempo real y genera alertas e interpretaciones técnicas mediante Inteligencia Artificial.</p>
+    </div>
+
+    <div class="card">
+        <h2>Clases Entrenadas (Dataset Propio: 544 Imágenes)</h2>
+        <span class="badge">scientific-calculator</span>
+        <span class="badge">laptop</span>
+        <span class="badge">wincha o flexometro</span>
+
+        <div class="metrics">
+            <div class="metric-box"><strong>91.5%</strong>Precisión (Precision)</div>
+            <div class="metric-box"><strong>94.0%</strong>Exhaustividad (Recall)</div>
+            <div class="metric-box"><strong>92.5%</strong>mAP@50</div>
+            <div class="metric-box"><strong>50</strong>Épocas (YOLO11n)</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Evidencias de Detección en Tiempo Real</h2>
+        <div class="grid">
+            <div class="img-box">
+                <img src="img/deteccion_completa.jpg" alt="Detección completa de herramientas">
+                <p><strong>Escenario 1 (Kit Completo):</strong> Identificación simultánea de las 3 clases requeridas en la estación de trabajo.</p>
+            </div>
+            <div class="img-box">
+                <img src="img/alerta_faltante.jpg" alt="Alerta por herramienta faltante">
+                <p><strong>Escenario 2 (Alerta Operativa):</strong> Detección de ausencia de herramientas con notificación inmediata en pantalla.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Métricas de Entrenamiento (Google Colab)</h2>
+        <div class="grid">
+            <div class="img-box">
+                <img src="img/results.png" alt="Curvas de entrenamiento YOLO11">
+                <p>Evolución de pérdidas (Loss) y métricas Precision, Recall y mAP@50 en 50 épocas.</p>
+            </div>
+            <div class="img-box">
+                <img src="img/confusion_matrix.png" alt="Matriz de confusión">
+                <p>Matriz de confusión validando la clasificación de las 3 herramientas.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Interpretación Técnica con IA Generativa (Gemini)</h2>
+        <p>El sistema integra una capa de análisis semántico que transforma las detecciones visuales en recomendaciones de ingeniería:</p>
+        <div class="alert-demo">
+            <strong>[SALIDA DEL MÓDULO DE IA GENERATIVA]:</strong><br><br>
+            ⚠️ <strong>ALERTA DE SUPERVISIÓN:</strong> Se detectó <em>scientific-calculator</em> y <em>laptop</em> en estación, pero falta <em>wincha o flexometro</em>. Se recomienda verificar el inventario de medición física antes de autorizar salida a replanteo o verificación dimensional de partidas en obra.
+        </div>
+    </div>
+</div>
+
+<footer>
+    Proyecto Final — Inteligencia Artificial aplicada a Ingeniería Civil | Universidad Tecnológica del Perú (UTP)
+</footer>
+
+</body>
+</html>
